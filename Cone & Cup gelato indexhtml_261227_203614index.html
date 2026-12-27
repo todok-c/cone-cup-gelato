@@ -1,0 +1,1118 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONE &amp; CUP — A Little Scoop of Happiness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F4',
+            blush: '#FBE7E8',
+            blushDeep: '#F7D4D8',
+            cocoa: '#3E2723',
+            cocoaSoft: '#6D4C41',
+            rose: '#E25B7A',
+            roseDark: '#C94463',
+            butter: '#FFE699',
+          },
+          fontFamily: {
+            serif: ['"Gowun Batang"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: #FFF9F4;
+      color: #3E2723;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-6px) rotate(-3deg); }
+    }
+    .animate-float-slow { animation: floatSlow 4s ease-in-out infinite; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up { animation: fadeInUp 0.25s ease-out forwards; }
+    .gingham-soft {
+      background-color: #FFF9F4;
+      background-image:
+        linear-gradient(90deg, rgba(247, 212, 216, 0.28) 50%, transparent 50%),
+        linear-gradient(rgba(247, 212, 216, 0.28) 50%, transparent 50%);
+      background-size: 28px 28px;
+    }
+    /* Branded Paper Cup Overlay (inspired by 30531.jpg) */
+    .cup-band {
+      background: linear-gradient(180deg, rgba(255, 252, 248, 0.94) 0%, rgba(250, 243, 236, 0.98) 100%);
+      border-top: 1px solid rgba(74, 50, 40, 0.12);
+      box-shadow: 0 -4px 12px rgba(62, 39, 35, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-cream text-cocoa antialiased selection:bg-rose/20 selection:text-cocoa">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 rounded-full bg-cocoa px-5 py-3 text-sm font-medium text-cream shadow-xl transition-all">
+    <svg class="w-4 h-4 text-butter shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-msg">알림</span>
+  </div>
+
+  <!-- Admin Active Floating Bar (only visible when logged in) -->
+  <div id="admin-active-bar" class="hidden fixed bottom-4 right-4 z-[90] items-center gap-2 rounded-full bg-cocoa text-cream pl-4 pr-2 py-2 shadow-2xl border border-butter/40 text-xs">
+    <span class="w-2 h-2 rounded-full bg-butter animate-pulse"></span>
+    <span class="font-semibold">관리자 모드 실행 중</span>
+    <button onclick="openAdminPanel()" class="rounded-full bg-rose hover:bg-roseDark px-3 py-1 font-semibold text-white transition">편집기 열기</button>
+    <button onclick="logoutAdmin()" class="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1 font-medium transition">로그아웃</button>
+  </div>
+
+  <!-- Top Slim Virtual Browser Bar -->
+  <div class="sticky top-0 z-50 bg-cocoa text-cream/95 border-b border-cocoaSoft/30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-10 flex items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FF8A80]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FFE082]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#A5D6A7]"></span>
+      </div>
+      <div class="flex-1 max-w-md mx-auto flex items-center justify-between bg-white/10 rounded-full px-3 py-1 border border-white/10">
+        <div class="flex items-center gap-1.5 truncate">
+          <svg class="w-3 h-3 text-butter shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+          <span class="tracking-wide truncate font-medium">coneandcup.shop</span>
+        </div>
+        <button onclick="copyVirtualUrl()" class="ml-2 shrink-0 rounded-full bg-rose hover:bg-roseDark px-2.5 py-0.5 text-[11px] font-semibold text-white transition active:scale-95">
+          링크 복사
+        </button>
+      </div>
+      <span class="hidden sm:inline text-[11px] text-cream/60 shrink-0">가상 매장</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-10 z-40 bg-cream/92 backdrop-blur-md border-b border-blushDeep/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-full bg-rose text-white flex items-center justify-center font-serif font-bold text-sm tracking-tight shadow-sm group-hover:scale-105 transition">
+          c&amp;c
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-base sm:text-lg tracking-wide text-cocoa">CONE &amp; CUP</div>
+          <div class="text-[9px] sm:text-[10px] tracking-[0.16em] text-cocoaSoft font-medium uppercase">A little scoop of happiness</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-5">
+        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold tracking-wider text-cocoa/80">
+          <a href="#home" class="hover:text-rose transition">HOME</a>
+          <a href="#menu" class="hover:text-rose transition">MENU</a>
+          <a href="#about" class="hover:text-rose transition">ABOUT</a>
+          <a href="#store" class="hover:text-rose transition">STORE</a>
+          <button onclick="openInstaModal()" class="hover:text-rose transition">SNS</button>
+        </nav>
+
+        <!-- Cart Button with Live Badge -->
+        <button onclick="openCartDrawer()" aria-label="장바구니 열기" class="relative w-10 h-10 rounded-full bg-blush/90 hover:bg-blushDeep flex items-center justify-center text-cocoa transition active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7.5A1 1 0 006.5 22h11a1 1 0 001-.8L20 13M7 13h10M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+          </svg>
+          <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-rose text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button onclick="toggleMobileMenu()" aria-label="메뉴 열기" class="md:hidden w-10 h-10 rounded-full bg-blush/80 hover:bg-blushDeep/70 flex items-center justify-center text-cocoa transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="hidden md:hidden bg-cream border-t border-blushDeep/60 px-4 py-4 shadow-lg">
+      <div class="flex flex-col gap-2 text-sm font-semibold">
+        <a href="#home" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-blush/70 transition">HOME · 홈</a>
+        <a href="#menu" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-blush/70 transition">MENU · 전체 젤라또</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-blush/70 transition">ABOUT · 우리 이야기</a>
+        <a href="#store" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-blush/70 transition">STORE · 매장 안내</a>
+        <button onclick="toggleMobileMenu(); openInstaModal();" class="text-left px-4 py-2.5 rounded-xl bg-blush/60 text-rose hover:bg-blush transition">SNS · @coneandcup</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden gingham-soft border-b border-blushDeep/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div class="text-center md:text-left space-y-5">
+          <p class="inline-block rounded-full bg-blush px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-rose uppercase">
+            A Little Scoop of Happiness
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.22] text-cocoa">
+            오늘은 조금 더<br />
+            <span class="text-rose">달콤하게.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-cocoaSoft leading-relaxed max-w-md mx-auto md:mx-0">
+            좋은 재료와 정성으로 매일 만드는 젤라또.<br />
+            평범한 하루에 작은 행복 한 스쿱을 더해요.
+          </p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+            <a href="#menu" class="inline-flex items-center gap-2 rounded-full bg-rose hover:bg-roseDark px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-rose/25 transition active:scale-95">
+              메뉴 둘러보기 <span aria-hidden="true">→</span>
+            </a>
+            <button onclick="openAboutModal()" class="inline-flex items-center gap-2 rounded-full bg-white hover:bg-blush/60 border border-cocoa/15 px-6 py-3.5 text-sm font-semibold text-cocoa shadow-sm transition active:scale-95">
+              우리 이야기 <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative flex justify-center">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-[2.5rem] bg-gradient-to-b from-blush to-blushDeep/70 border-4 border-white shadow-xl overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85"
+              alt="CONE & CUP 수제 젤라또"
+              class="w-full h-full object-cover"
+              loading="eager"
+              onerror="this.src='https://placehold.co/800x800/FBE7E8/E25B7A?text=CONE+%26+CUP'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-cocoa/15 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+          <div class="animate-float-slow absolute -top-2 -left-1 sm:top-4 sm:left-4 z-20 w-24 h-24 rounded-full bg-butter border-2 border-cocoa/15 shadow-lg flex flex-col items-center justify-center text-center leading-tight">
+            <span class="text-[10px] font-semibold text-cocoa/80 tracking-wide">made with</span>
+            <span class="text-rose text-sm my-0.5">♡</span>
+            <span class="text-[10px] font-bold text-cocoa tracking-wide">love daily</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best 01~05 Showcase -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.18em] text-rose uppercase">LOVED BY MANY</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mt-1">오늘의 인기 젤라또</h2>
+        </div>
+        <p class="text-xs text-cocoaSoft">가장 사랑받는 다섯 가지 맛을 만나보세요.</p>
+      </div>
+      <div id="best-showcase" class="flex gap-4 overflow-x-auto no-scrollbar pb-3 snap-x"></div>
+    </section>
+
+    <!-- Menu Section (All 20 Flavors) -->
+    <section id="menu" class="bg-blush/45 border-y border-blushDeep/60 py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <p class="text-[11px] font-semibold tracking-[0.18em] text-rose uppercase">OUR GELATO</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1">한 스쿱의 작은 행복</h2>
+          <p class="text-sm text-cocoaSoft mt-2">취향에 맞는 달콤한 순간을 골라보세요.</p>
+        </div>
+
+        <!-- Search & 3 Filter Pills ONLY -->
+        <div class="max-w-2xl mx-auto space-y-4 mb-10">
+          <div class="relative">
+            <svg class="w-4 h-4 text-cocoaSoft absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="menu-search"
+              type="text"
+              placeholder="한글 메뉴명, 영문 메뉴명, 맛 설명으로 검색"
+              class="w-full rounded-full bg-white border border-blushDeep pl-11 pr-10 py-3.5 text-sm text-cocoa placeholder:text-cocoaSoft/60 shadow-sm focus:outline-none focus:ring-2 focus:ring-rose/40 focus:border-rose transition"
+            />
+            <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-blush text-cocoaSoft hover:text-cocoa flex items-center justify-center text-xs">✕</button>
+          </div>
+
+          <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2">
+            <button data-filter="all" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold transition bg-rose text-white shadow-sm">전체 20</button>
+            <button data-filter="best" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold transition bg-white text-cocoa hover:bg-blush border border-blushDeep">BEST</button>
+            <button data-filter="special" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold transition bg-white text-cocoa hover:bg-blush border border-blushDeep">SPECIAL</button>
+          </div>
+        </div>
+
+        <div id="menu-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+
+        <div id="menu-empty" class="hidden text-center py-14">
+          <p class="text-base font-semibold text-cocoa">검색 결과가 없어요 🥲</p>
+          <p class="text-sm text-cocoaSoft mt-1">다른 이름으로 검색하거나 필터를 변경해보세요.</p>
+          <button onclick="resetFilters()" class="mt-4 rounded-full bg-rose px-5 py-2.5 text-xs font-semibold text-white hover:bg-roseDark transition">전체 메뉴 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <div class="rounded-[2rem] bg-white border border-blushDeep/70 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center">
+        <div class="h-64 md:h-full bg-blush/40 flex items-center justify-center overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=85"
+            alt="CONE & CUP 브랜드 스토리"
+            class="w-full h-full object-cover"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/800x600/FBE7E8/E25B7A?text=Our+Little+Story'"
+          />
+        </div>
+        <div class="p-8 sm:p-10 space-y-5">
+          <p class="text-[11px] font-semibold tracking-[0.18em] text-rose uppercase">OUR LITTLE STORY</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa leading-snug">작은 한 스쿱에도<br />마음을 담아요.</h2>
+          <p class="text-sm text-cocoaSoft leading-relaxed">
+            CONE &amp; CUP은 좋은 재료와 정직한 레시피로 일상의 작은 기쁨을 전하는 젤라또 전문점입니다. 한 입마다 기분 좋은 기억이 남도록 매일 정성껏 준비합니다.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full bg-blush px-3 py-1 text-[11px] font-semibold text-cocoa">Fresh Ingredients</span>
+            <span class="rounded-full bg-blush px-3 py-1 text-[11px] font-semibold text-cocoa">Made with Care</span>
+            <span class="rounded-full bg-butter/80 px-3 py-1 text-[11px] font-semibold text-cocoa">Sweet Moments</span>
+          </div>
+          <button onclick="openAboutModal()" class="inline-flex items-center gap-2 rounded-full bg-cocoa hover:bg-cocoaSoft px-5 py-2.5 text-xs font-semibold text-cream transition active:scale-95">
+            더 알아보기 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store & Hours -->
+    <section id="store" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="rounded-[2rem] bg-gradient-to-br from-blush to-cream border border-blushDeep/80 p-8 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <p class="text-[11px] font-semibold tracking-[0.18em] text-rose uppercase">COME SAY HELLO</p>
+          <h2 class="font-serif text-3xl font-bold text-cocoa">우리 매장에서 만나요.</h2>
+          <p class="text-sm text-cocoaSoft leading-relaxed">
+            가까운 동네 골목에서 달콤한 향기로 기다리고 있을게요.<br />
+            재료가 모두 소진되면 조금 일찍 문을 닫을 수 있어요.
+          </p>
+          <div class="inline-flex items-center gap-2 rounded-xl bg-white/80 px-4 py-2.5 text-xs font-medium text-cocoaSoft border border-blushDeep">
+            <span>📍</span>
+            <span>주소 준비 중 · 곧 달콤한 공간으로 초대할게요.</span>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white p-6 shadow-sm border border-blushDeep/60 space-y-3">
+          <h3 class="text-xs font-bold tracking-wider text-rose uppercase flex items-center gap-1.5"><span>🕒</span> 영업시간 안내</h3>
+          <div class="divide-y divide-blush text-sm">
+            <div class="py-2.5 flex justify-between"><span class="font-medium text-cocoa">화 – 금</span><span class="text-cocoaSoft font-medium">11:00 – 21:00</span></div>
+            <div class="py-2.5 flex justify-between"><span class="font-medium text-cocoa">토 – 일</span><span class="text-cocoaSoft font-medium">11:00 – 22:00</span></div>
+            <div class="py-2.5 flex justify-between"><span class="font-medium text-cocoa">월요일</span><span class="text-rose font-semibold">정기 휴무</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SNS Preview Card -->
+    <section id="sns" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="rounded-[2rem] bg-white border border-blushDeep/80 p-6 sm:p-10 shadow-sm text-center">
+        <p class="text-[11px] font-semibold tracking-[0.18em] text-rose uppercase">FOLLOW OUR SWEET DAYS</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1">@coneandcup</h2>
+        <p class="text-xs sm:text-sm text-cocoaSoft mt-1.5">8,420 followers · A little happiness every day</p>
+
+        <div id="sns-preview-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3 my-7"></div>
+
+        <button onclick="openInstaModal()" class="inline-flex items-center gap-2 rounded-full bg-rose hover:bg-roseDark px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-rose/25 transition active:scale-95">
+          <span>♡</span> 인스타그램 보러 가기
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Cocoa Footer -->
+  <footer class="bg-cocoa text-cream/90 py-12 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+      <div class="space-y-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-rose text-white flex items-center justify-center font-serif font-bold text-xs">c&amp;c</div>
+          <span class="font-serif text-lg font-bold tracking-wide">CONE &amp; CUP</span>
+        </div>
+        <p class="text-xs text-cream/70">A Little Scoop of Happiness · 매일 만드는 수제 젤라또</p>
+      </div>
+      <div class="text-xs text-cream/75 space-y-1">
+        <p class="font-semibold text-cream mb-1.5">OPENING HOURS</p>
+        <p>화–금 11:00–21:00 / 토–일 11:00–22:00</p>
+        <p>월요일 정기휴무 · 재료 소진 시 조기 마감</p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-cream/55">
+      <p>본 페이지는 가상의 브랜드 홈페이지입니다.</p>
+      <div class="flex items-center gap-4">
+        <p>© 2026 CONE &amp; CUP. All rights reserved.</p>
+        <button onclick="handleAdminButtonClick()" class="text-[10px] text-cream/45 hover:text-butter underline underline-offset-2 transition">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MODALS & DRAWERS ============ -->
+
+  <!-- 1. Gelato Detail Modal -->
+  <div id="gelato-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/55 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'gelato-modal')">
+    <div class="bg-cream rounded-[2rem] max-w-md w-full overflow-hidden shadow-2xl border border-blushDeep animate-fade-in-up">
+      <div id="gelato-modal-art" class="relative h-64 w-full overflow-hidden bg-blush/40"></div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p id="gelato-modal-en" class="text-[11px] font-semibold tracking-wider text-rose uppercase"></p>
+            <h3 id="gelato-modal-name" class="font-serif text-2xl font-bold text-cocoa"></h3>
+          </div>
+          <span id="gelato-modal-price" class="font-bold text-lg text-cocoa shrink-0"></span>
+        </div>
+        <p id="gelato-modal-desc" class="text-sm text-cocoaSoft leading-relaxed"></p>
+        <div class="flex gap-2.5 pt-2">
+          <button id="add-to-cart-btn" class="flex-1 rounded-full bg-rose hover:bg-roseDark py-3.5 text-sm font-semibold text-white shadow-md shadow-rose/20 transition active:scale-95">
+            장바구니에 담기
+          </button>
+          <button onclick="closeModal('gelato-modal')" class="rounded-full bg-white border border-blushDeep hover:bg-blush px-5 py-3.5 text-sm font-semibold text-cocoa transition">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Cart Slide-Over Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-cocoa/55 backdrop-blur-sm" onclick="closeCartOnBackdrop(event)">
+    <div class="bg-cream w-full max-w-sm h-full flex flex-col shadow-2xl border-l border-blushDeep animate-fade-in-up">
+      <div class="px-5 py-4 border-b border-blushDeep/70 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🛒</span>
+          <h3 class="font-serif text-lg font-bold text-cocoa">장바구니</h3>
+          <span id="cart-drawer-count" class="rounded-full bg-blush px-2 py-0.5 text-[11px] font-bold text-rose">0</span>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-blush hover:bg-blushDeep text-cocoa flex items-center justify-center text-sm">✕</button>
+      </div>
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-5 border-t border-blushDeep/70 bg-white space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-cocoaSoft font-medium">총 주문 금액</span>
+          <span id="cart-total-price" class="font-bold text-lg text-cocoa">0원</span>
+        </div>
+        <p class="text-[11px] text-cocoaSoft bg-blush/50 rounded-xl px-3 py-2 text-center">가상 주문 체험입니다. 실제 결제는 이루어지지 않습니다.</p>
+        <button onclick="placeVirtualOrder()" class="w-full rounded-full bg-rose hover:bg-roseDark py-3.5 text-sm font-semibold text-white shadow-md shadow-rose/25 transition active:scale-95">
+          가상 주문하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. About Modal -->
+  <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/55 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'about-modal')">
+    <div class="bg-cream rounded-[2rem] max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-blushDeep animate-fade-in-up">
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.18em] text-rose uppercase">OUR STORY</p>
+            <h3 class="font-serif text-2xl font-bold text-cocoa mt-1">우리가 지키는 것</h3>
+          </div>
+          <button onclick="closeModal('about-modal')" class="w-9 h-9 rounded-full bg-blush hover:bg-blushDeep text-cocoa flex items-center justify-center">✕</button>
+        </div>
+        <p class="text-sm text-cocoaSoft leading-relaxed">
+          콘앤컵은 하루 중 잠깐의 달콤한 쉼표를 만들고 싶다는 마음에서 시작했어요. 과하지 않은 당도와 재료 본연의 향을 담아 남녀노소 누구나 기분 좋게 즐길 수 있습니다.
+        </p>
+        <div class="space-y-3">
+          <div class="rounded-2xl bg-white p-4 border border-blushDeep/70 flex gap-3.5 items-start">
+            <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-lg shrink-0">🥛</div>
+            <div><h4 class="font-bold text-sm text-cocoa">좋은 우유</h4><p class="text-xs text-cocoaSoft mt-0.5 leading-relaxed">신선한 국내산 우유와 생크림을 사용해 깔끔하고 깊은 풍미를 만듭니다.</p></div>
+          </div>
+          <div class="rounded-2xl bg-white p-4 border border-blushDeep/70 flex gap-3.5 items-start">
+            <div class="w-10 h-10 rounded-full bg-butter/80 flex items-center justify-center text-lg shrink-0">🍨</div>
+            <div><h4 class="font-bold text-sm text-cocoa">매일 제조</h4><p class="text-xs text-cocoaSoft mt-0.5 leading-relaxed">그날 판매할 만큼만 소량씩 천천히 저어 쫀득한 질감을 유지합니다.</p></div>
+          </div>
+          <div class="rounded-2xl bg-white p-4 border border-blushDeep/70 flex gap-3.5 items-start">
+            <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-lg shrink-0">💗</div>
+            <div><h4 class="font-bold text-sm text-cocoa">가까운 행복</h4><p class="text-xs text-cocoaSoft mt-0.5 leading-relaxed">특별한 날이 아니어도 편하게 들러 웃고 갈 수 있는 동네 젤라또 가게가 되고 싶어요.</p></div>
+          </div>
+        </div>
+        <button onclick="closeModal('about-modal')" class="w-full rounded-full bg-cocoa hover:bg-cocoaSoft py-3 text-sm font-semibold text-cream transition">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Virtual Instagram Modal -->
+  <div id="insta-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/60 backdrop-blur-sm p-3 sm:p-4" onclick="closeModalOnBackdrop(event, 'insta-modal')">
+    <div class="bg-cream rounded-[2rem] max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-blushDeep animate-fade-in-up">
+      <div class="sticky top-0 z-10 bg-cream/95 backdrop-blur px-5 py-3.5 border-b border-blushDeep/60 flex items-center justify-between">
+        <span class="font-bold text-sm text-cocoa">@coneandcup</span>
+        <button onclick="closeModal('insta-modal')" class="w-8 h-8 rounded-full bg-blush hover:bg-blushDeep text-cocoa flex items-center justify-center text-sm">✕</button>
+      </div>
+      <div class="px-5 py-2 bg-butter/50 text-center text-[10px] text-cocoaSoft">CONE &amp; CUP 자체 제작 가상 SNS 페이지입니다.</div>
+      <div class="p-5 space-y-5">
+        <div class="flex items-center gap-5">
+          <div class="w-20 h-20 rounded-full p-[3px] bg-gradient-to-tr from-rose via-butter to-blushDeep shrink-0">
+            <div class="w-full h-full rounded-full bg-rose text-white flex items-center justify-center font-serif font-bold text-xl border-2 border-cream">c&amp;c</div>
+          </div>
+          <div class="flex-1 grid grid-cols-3 text-center">
+            <div><div id="insta-post-count" class="font-bold text-base text-cocoa">6</div><div class="text-[11px] text-cocoaSoft">게시물</div></div>
+            <div><div class="font-bold text-base text-cocoa">8,420</div><div class="text-[11px] text-cocoaSoft">팔로워</div></div>
+            <div><div class="font-bold text-base text-cocoa">312</div><div class="text-[11px] text-cocoaSoft">팔로잉</div></div>
+          </div>
+        </div>
+        <div class="text-xs space-y-0.5">
+          <p class="font-bold text-cocoa">CONE &amp; CUP · Gelato shop</p>
+          <p class="text-cocoaSoft">A little scoop of happiness 🍦 매일 정성껏 만드는 수제 젤라또</p>
+        </div>
+        <div id="insta-story-highlights" class="flex gap-3 overflow-x-auto no-scrollbar pt-1 pb-1"></div>
+        <div class="border-t border-blushDeep/60 pt-4">
+          <div id="insta-post-grid" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Story Viewer Modal -->
+  <div id="story-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-cocoa/85 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-sm h-[520px] rounded-[2rem] overflow-hidden shadow-2xl flex flex-col justify-between p-6 text-cocoa bg-cocoa">
+      <img id="story-bg-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-cocoa/35 via-transparent to-cocoa/55 pointer-events-none"></div>
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-rose text-white flex items-center justify-center font-serif font-bold text-xs shadow">c&amp;c</div>
+          <span id="story-title" class="font-bold text-sm text-cocoa bg-white/85 px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <button onclick="closeModal('story-modal')" class="w-8 h-8 rounded-full bg-white/85 hover:bg-white flex items-center justify-center text-sm shadow">✕</button>
+      </div>
+      <div id="story-caption" class="relative z-10 bg-white/92 backdrop-blur rounded-2xl p-4 text-sm font-medium text-cocoa shadow-sm text-center"></div>
+      <button onclick="prevStory()" class="z-10 absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white flex items-center justify-center shadow">‹</button>
+      <button onclick="nextStory()" class="z-10 absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white flex items-center justify-center shadow">›</button>
+    </div>
+  </div>
+
+  <!-- 6. Post Detail Modal -->
+  <div id="post-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-cocoa/70 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'post-modal')">
+    <div class="bg-cream rounded-[2rem] max-w-md w-full overflow-hidden shadow-2xl border border-blushDeep animate-fade-in-up">
+      <div class="px-5 py-3 flex items-center justify-between border-b border-blushDeep/60">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-rose text-white flex items-center justify-center font-serif font-bold text-[10px]">c&amp;c</div>
+          <span class="font-bold text-xs text-cocoa">@coneandcup</span>
+        </div>
+        <button onclick="closeModal('post-modal')" class="w-8 h-8 rounded-full bg-blush hover:bg-blushDeep flex items-center justify-center text-xs">✕</button>
+      </div>
+      <div class="h-64 w-full bg-blush/40 overflow-hidden"><img id="post-modal-img" src="" alt="" class="w-full h-full object-cover" /></div>
+      <div class="p-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <button id="post-like-btn" onclick="togglePostLike()" class="text-2xl transition active:scale-125">🤍</button>
+          <span id="post-like-count" class="text-xs font-bold text-cocoa"></span>
+        </div>
+        <p id="post-modal-caption" class="text-xs text-cocoa leading-relaxed"></p>
+        <div id="post-modal-comments" class="space-y-1.5 pt-2 border-t border-blush text-xs text-cocoaSoft"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-cocoa/70 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'admin-login-modal')">
+    <div class="bg-cream rounded-[2rem] max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-blushDeep animate-fade-in-up space-y-5">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-[10px] font-bold tracking-[0.18em] text-rose uppercase">PRIVATE ACCESS</p>
+          <h3 class="font-serif text-xl font-bold text-cocoa mt-0.5">관리자 로그인</h3>
+        </div>
+        <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-full bg-blush hover:bg-blushDeep flex items-center justify-center text-xs">✕</button>
+      </div>
+      <p class="text-xs text-cocoaSoft leading-relaxed">관리자만 메뉴 정보와 인스타그램 콘텐츠를 편집할 수 있습니다.</p>
+      <div class="space-y-2">
+        <input id="admin-pw-input" type="password" placeholder="관리자 비밀번호 입력" class="w-full rounded-xl bg-white border border-blushDeep px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose/40 focus:border-rose" onkeydown="if(event.key==='Enter') submitAdminLogin()" />
+        <p id="admin-login-error" class="hidden text-xs font-medium text-rose">비밀번호가 일치하지 않습니다. 접근이 제한됩니다.</p>
+      </div>
+      <button onclick="submitAdminLogin()" class="w-full rounded-full bg-cocoa hover:bg-cocoaSoft py-3 text-sm font-semibold text-cream transition active:scale-95">로그인</button>
+    </div>
+  </div>
+
+  <!-- 8. Admin Editor Panel Modal -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-cocoa/75 backdrop-blur-sm p-2 sm:p-4">
+    <div class="bg-cream rounded-[2rem] max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-blushDeep animate-fade-in-up">
+      <!-- Top Bar -->
+      <div class="px-5 py-4 bg-cocoa text-cream flex items-center justify-between shrink-0">
+        <div>
+          <p class="text-[10px] tracking-[0.18em] text-butter uppercase font-semibold">CONE &amp; CUP CMS</p>
+          <h3 class="font-serif text-lg font-bold">관리자 편집기</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="logoutAdmin()" class="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 text-xs font-medium">로그아웃</button>
+          <button onclick="closeModal('admin-panel-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm">✕</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-5 pt-3 bg-white border-b border-blushDeep/70 flex gap-2 shrink-0 overflow-x-auto no-scrollbar">
+        <button onclick="switchAdminTab('menu')" id="tab-btn-menu" class="admin-tab px-4 py-2.5 text-xs font-bold border-b-2 border-rose text-rose whitespace-nowrap">메뉴 관리 (20종)</button>
+        <button onclick="switchAdminTab('insta')" id="tab-btn-insta" class="admin-tab px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-cocoaSoft whitespace-nowrap">인스타그램 관리</button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-cocoaSoft whitespace-nowrap">비밀번호 설정</button>
+      </div>
+
+      <!-- Tab Body -->
+      <div class="flex-1 overflow-y-auto p-5">
+        <!-- Tab 1: Menu Editor -->
+        <div id="admin-tab-menu" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <select id="admin-menu-select" onchange="loadAdminMenuItem()" class="flex-1 min-w-[180px] rounded-xl bg-white border border-blushDeep px-3.5 py-2.5 text-sm font-semibold text-cocoa focus:outline-none focus:ring-2 focus:ring-rose/40"></select>
+            <button onclick="restoreDefaultMenus()" class="rounded-full bg-blush hover:bg-blushDeep px-4 py-2 text-xs font-semibold text-cocoa transition">기본값 복원</button>
+          </div>
+
+          <div class="rounded-2xl bg-white p-4 sm:p-5 border border-blushDeep/70 space-y-4">
+            <div class="flex flex-col sm:flex-row gap-4 items-start">
+              <div class="w-28 h-28 rounded-2xl overflow-hidden bg-blush/40 shrink-0 border border-blushDeep">
+                <img id="edit-img-preview" src="" alt="" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex-1 w-full space-y-2.5">
+                <label class="block text-xs font-bold text-cocoa">이미지 변경 (파일 업로드 또는 URL)</label>
+                <input id="edit-img-file" type="file" accept="image/*" onchange="handleAdminImageUpload(event, 'edit-img-url', 'edit-img-preview')" class="block w-full text-xs text-cocoaSoft file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blush file:text-rose hover:file:bg-blushDeep" />
+                <input id="edit-img-url" type="text" placeholder="이미지 URL 붙여넣기" oninput="document.getElementById('edit-img-preview').src=this.value" class="w-full rounded-xl bg-cream border border-blushDeep px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-rose/40" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cocoa mb-1">한글 메뉴명</label>
+                <input id="edit-name" type="text" class="w-full rounded-xl bg-cream border border-blushDeep px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cocoa mb-1">영문 메뉴명</label>
+                <input id="edit-en" type="text" class="w-full rounded-xl bg-cream border border-blushDeep px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose/40" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-cocoa mb-1">맛 설명</label>
+                <input id="edit-desc" type="text" class="w-full rounded-xl bg-cream border border-blushDeep px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cocoa mb-1">가격 (원)</label>
+                <input id="edit-price" type="number" step="100" class="w-full rounded-xl bg-cream border border-blushDeep px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose/40" />
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2.5 rounded-xl bg-blush/40 px-3.5 py-2.5 border border-blushDeep/60 cursor-pointer select-none">
+              <input id="edit-show-overlay" type="checkbox" class="w-4 h-4 accent-rose rounded" />
+              <span class="text-xs font-semibold text-cocoa">브랜드 컵 로고 오버레이 표시 <span class="font-normal text-cocoaSoft">(이미 로고가 찍힌 실제 사진 업로드 시 해제)</span></span>
+            </label>
+
+            <button onclick="saveAdminMenuItem()" class="w-full rounded-full bg-rose hover:bg-roseDark py-3 text-sm font-semibold text-white shadow-md shadow-rose/20 transition active:scale-95">변경 내용 저장</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Instagram Manager -->
+        <div id="admin-tab-insta" class="hidden space-y-6">
+          <!-- Add Post -->
+          <div class="rounded-2xl bg-white p-4 sm:p-5 border border-blushDeep/70 space-y-3">
+            <h4 class="font-bold text-sm text-cocoa">새 게시물 올리기</h4>
+            <input id="new-post-file" type="file" accept="image/*" onchange="handleAdminImageUpload(event, 'new-post-url')" class="block w-full text-xs text-cocoaSoft file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blush file:text-rose" />
+            <input id="new-post-url" type="text" placeholder="게시물 이미지 URL" class="w-full rounded-xl bg-cream border border-blushDeep px-3 py-2 text-xs" />
+            <input id="new-post-caption" type="text" placeholder="게시물 내용(캡션) 입력" class="w-full rounded-xl bg-cream border border-blushDeep px-3 py-2 text-xs" />
+            <button onclick="addAdminPost()" class="w-full rounded-full bg-rose hover:bg-roseDark py-2.5 text-xs font-semibold text-white transition">게시물 등록</button>
+            <div id="admin-posts-list" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-2"></div>
+          </div>
+
+          <!-- Add Story -->
+          <div class="rounded-2xl bg-white p-4 sm:p-5 border border-blushDeep/70 space-y-3">
+            <h4 class="font-bold text-sm text-cocoa">새 스토리 추가하기</h4>
+            <input id="new-story-file" type="file" accept="image/*" onchange="handleAdminImageUpload(event, 'new-story-url')" class="block w-full text-xs text-cocoaSoft file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blush file:text-rose" />
+            <input id="new-story-url" type="text" placeholder="스토리 이미지 URL" class="w-full rounded-xl bg-cream border border-blushDeep px-3 py-2 text-xs" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="new-story-title" type="text" placeholder="하이라이트 제목" class="w-full rounded-xl bg-cream border border-blushDeep px-3 py-2 text-xs" />
+              <input id="new-story-caption" type="text" placeholder="스토리 문구" class="w-full rounded-xl bg-cream border border-blushDeep px-3 py-2 text-xs" />
+            </div>
+            <button onclick="addAdminStory()" class="w-full rounded-full bg-cocoa hover:bg-cocoaSoft py-2.5 text-xs font-semibold text-cream transition">스토리 등록</button>
+            <div id="admin-stories-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Password Settings -->
+        <div id="admin-tab-settings" class="hidden space-y-4">
+          <div class="rounded-2xl bg-white p-5 border border-blushDeep/70 space-y-3">
+            <h4 class="font-bold text-sm text-cocoa">관리자 비밀번호 변경</h4>
+            <input id="new-admin-pw" type="password" placeholder="새 비밀번호 입력 (4자 이상)" class="w-full rounded-xl bg-cream border border-blushDeep px-4 py-2.5 text-sm" />
+            <button onclick="changeAdminPassword()" class="w-full rounded-full bg-cocoa hover:bg-cocoaSoft py-2.5 text-xs font-semibold text-cream transition">비밀번호 저장</button>
+          </div>
+          <div class="rounded-2xl bg-blush/50 p-5 border border-blushDeep space-y-2">
+            <h4 class="font-bold text-sm text-cocoa">전체 데이터 초기화</h4>
+            <p class="text-xs text-cocoaSoft">모든 메뉴 및 인스타그램 커스텀 변경사항을 기본 상태로 되돌립니다.</p>
+            <button onclick="clearAllCustomData()" class="rounded-full bg-rose hover:bg-roseDark px-4 py-2 text-xs font-semibold text-white transition">전체 초기화</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Default 20 Gelato Items (each with a distinct photorealistic image URL)
+    const DEFAULT_GELATOS = [
+      { id: 1, name: "밀키 모닝", en: "MILKY MORNING", price: 4500, badge: "BEST 1", badgeType: "best", cats: ["best"], img: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80", desc: "부드럽고 진한 우유 본연의 달콤함." },
+      { id: 2, name: "바닐라 블룸", en: "VANILLA BLOOM", price: 4800, badge: "BEST 5", badgeType: "best", cats: ["best"], img: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=600&q=80", desc: "향긋한 바닐라 빈과 고소한 크림의 조화." },
+      { id: 3, name: "스트로베리 피크닉", en: "STRAWBERRY PICNIC", price: 5000, badge: "BEST 2", badgeType: "best", cats: ["best"], img: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=600&q=80", desc: "새콤달콤한 딸기와 산뜻한 우유 맛." },
+      { id: 4, name: "초코 딥 다이브", en: "CHOCO DEEP DIVE", price: 5000, badge: "BEST 3", badgeType: "best", cats: ["best"], img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80", desc: "진한 다크 초콜릿의 깊고 묵직한 풍미." },
+      { id: 5, name: "피스타치오 가든", en: "PISTACHIO GARDEN", price: 5500, badge: "SPECIAL", badgeType: "special", cats: ["special"], img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80", desc: "고소하고 진한 피스타치오의 풍미." },
+      { id: 6, name: "복숭아 소다팝", en: "PEACH SODA POP", price: 5000, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=600&q=80", desc: "달콤한 복숭아 향이 돋보이는 산뜻한 맛." },
+      { id: 7, name: "망고 선샤인", en: "MANGO SUNSHINE", price: 5000, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&fit=crop&w=600&q=80", desc: "잘 익은 망고의 진하고 달콤한 맛." },
+      { id: 8, name: "민트 클라우드", en: "MINT CLOUD", price: 5000, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80", desc: "청량한 민트와 달콤한 초콜릿 조각." },
+      { id: 9, name: "쿠키 크럼블", en: "COOKIE CRUMBLE", price: 5000, badge: "BEST 4", badgeType: "best", cats: ["best"], img: "https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=600&q=80", desc: "바삭한 쿠키 조각이 들어간 달콤한 크림." },
+      { id: 10, name: "솔티 카라멜 웨이브", en: "SALTY CARAMEL WAVE", price: 5000, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=600&q=80", desc: "짭조름한 소금과 달콤한 카라멜의 조화." },
+      { id: 11, name: "제주 그린티", en: "JEJU GREEN TEA", price: 5000, badge: "SPECIAL", badgeType: "special", cats: ["special"], img: "https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=600&q=80", desc: "쌉싸름하고 깊은 제주 말차의 맛." },
+      { id: 12, name: "레몬 선데이", en: "LEMON SUNDAY", price: 4800, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=600&q=80", desc: "상큼하고 깔끔한 레몬 소르베." },
+      { id: 13, name: "블루베리 드림", en: "BLUEBERRY DREAM", price: 5000, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80", desc: "새콤한 블루베리와 부드러운 요거트." },
+      { id: 14, name: "초코 브라우니 밤", en: "CHOCO BROWNIE NIGHT", price: 5500, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?auto=format&fit=crop&w=600&q=80", desc: "진한 초콜릿과 꾸덕한 브라우니 조각." },
+      { id: 15, name: "허니 치즈 케이크", en: "HONEY CHEESECAKE", price: 5500, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1534706936160-d5ee67737249?auto=format&fit=crop&w=600&q=80", desc: "달콤한 꿀과 고소한 치즈 케이크 풍미." },
+      { id: 16, name: "로투스 스윗 데이", en: "LOTUS SWEET DAY", price: 5200, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80", desc: "시나몬 향이 은은한 로투스 쿠키 맛." },
+      { id: 17, name: "체리 베리 팝", en: "CHERRY BERRY POP", price: 5000, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80", desc: "상큼한 체리와 베리의 달콤한 조합." },
+      { id: 18, name: "아몬드 크런치", en: "ALMOND CRUNCH", price: 5200, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=600&q=80", desc: "고소한 아몬드와 바삭한 견과류." },
+      { id: 19, name: "티라미수 키스", en: "TIRAMISU KISS", price: 5500, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80", desc: "커피 향과 마스카포네 치즈의 부드러운 조화." },
+      { id: 20, name: "요거트 스노우", en: "YOGURT SNOW", price: 4800, badge: "", badgeType: "", cats: [], img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=600&q=80", desc: "산뜻하고 깔끔한 플레인 요거트 맛." },
+    ];
+
+    const DEFAULT_STORIES = [
+      { title: "오늘의 스토리", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85", caption: "오늘 첫 젤라또 스쿱 완성! 달콤한 하루 시작해요 ✨" },
+      { title: "신메뉴", img: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=85", caption: "제철 딸기로 만든 스트로베리 피크닉이 오늘도 듬뿍 준비되어 있어요." },
+      { title: "작업실", img: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=800&q=85", caption: "매일 아침 소량씩 천천히 저어 쫀득한 질감을 만듭니다." },
+      { title: "매장", img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=85", caption: "따뜻한 햇살이 드는 콘앤컵에서 잠깐 쉬어가세요." },
+    ];
+
+    const DEFAULT_POSTS = [
+      { id: 0, img: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=600&q=80", likes: 413, liked: false, caption: "스트로베리 피크닉이 가장 잘 나가는 오후예요. 새콤달콤한 한 스쿱으로 기분 전환 어때요?", comments: [{ user: "sweet_day", text: "여기 딸기 젤라또가 진짜 1등이에요!" }] },
+      { id: 1, img: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80", likes: 356, liked: false, caption: "우유 본연의 고소함을 담은 밀키 모닝. 기본이 가장 맛있을 때가 있죠.", comments: [{ user: "gelato_lover", text: "밀키모닝은 올 때마다 꼭 시켜요" }] },
+      { id: 2, img: "https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=600&q=80", likes: 298, liked: false, caption: "쌉싸름하고 깊은 제주 그린티 🍃 달지 않아 어른들께도 인기 만점입니다.", comments: [{ user: "jeju_mood", text: "색감이 너무 예뻐요!" }] },
+      { id: 3, img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80", likes: 478, liked: false, caption: "초코 딥 다이브와 쿠키 크럼블 조합은 언제나 옳아요.", comments: [{ user: "choco_holic", text: "주말에 바로 달려갑니다!" }] },
+      { id: 4, img: "https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=600&q=80", likes: 264, liked: false, caption: "상큼하게 입가심하고 싶은 날엔 레몬 선데이 소르베 추천해요.", comments: [{ user: "daily_cup", text: "여름에 먹기 딱 좋을 것 같아요" }] },
+      { id: 5, img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80", likes: 321, liked: false, caption: "블루베리 드림 한 컵 가득 담아드렸어요. 오늘도 달콤한 하루 보내세요!", comments: [{ user: "berry_good", text: "사진만 봐도 행복해지네요 💜" }] },
+    ];
+
+    // Persistent State
+    const STORAGE_KEY_MENUS = 'coneandcup_menus_v2';
+    const STORAGE_KEY_POSTS = 'coneandcup_posts_v2';
+    const STORAGE_KEY_STORIES = 'coneandcup_stories_v2';
+    const STORAGE_KEY_PW = 'coneandcup_admin_pw_v2';
+
+    let gelatos = JSON.parse(localStorage.getItem(STORAGE_KEY_MENUS)) || JSON.parse(JSON.stringify(DEFAULT_GELATOS));
+    let instaPosts = JSON.parse(localStorage.getItem(STORAGE_KEY_POSTS)) || JSON.parse(JSON.stringify(DEFAULT_POSTS));
+    let stories = JSON.parse(localStorage.getItem(STORAGE_KEY_STORIES)) || JSON.parse(JSON.stringify(DEFAULT_STORIES));
+    let cart = [];
+    let isAdminLoggedIn = false;
+
+    let activeFilter = "all";
+    let searchQuery = "";
+    let currentStoryIdx = 0;
+    let currentPostIdx = 0;
+
+    const formatPrice = num => Number(num).toLocaleString("ko-KR") + "원";
+
+    // Reusable SVG + Serif Branded Cup Overlay helper
+    function renderCupOverlay(size = "sm", showOverlay = true) {
+      if (showOverlay === false) return "";
+      const isLg = size === "lg";
+      const iconClass = isLg ? "w-6 h-6" : size === "md" ? "w-5 h-5" : "w-4 h-4";
+      const titleClass = isLg ? "text-[13px] tracking-[0.14em]" : size === "md" ? "text-[10px] tracking-[0.12em]" : "text-[9px] tracking-[0.1em]";
+      const subClass = isLg ? "text-[11px]" : "text-[9px]";
+      const padClass = isLg ? "pt-2 pb-2.5 px-4" : "pt-1.5 pb-1.5 px-2";
+      return `
+        <div class="cup-band absolute inset-x-0 bottom-0 z-10 flex flex-col items-center justify-center text-center pointer-events-none ${padClass}" style="color:#4A3228;">
+          <svg class="${iconClass} mb-0.5 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.5 11.5C7.5 8.8 9.5 6.8 12 6.8C14.5 6.8 16.5 8.8 16.5 11.5" />
+            <path d="M9.5 7.2C9.5 5.4 10.6 4.2 12 4.2C13.4 4.2 14.5 5.4 14.5 7.2" />
+            <path d="M6.5 11.5H17.5L15.4 19.5C15.2 20.1 14.7 20.5 14.1 20.5H9.9C9.3 20.5 8.8 20.1 8.6 19.5L6.5 11.5Z" />
+          </svg>
+          <span class="font-serif font-bold leading-none uppercase ${titleClass}">CONE &amp; CUP</span>
+          <span class="font-serif italic leading-tight opacity-85 mt-0.5 ${subClass}">Gelato</span>
+        </div>
+      `;
+    }
+
+    function renderBestShowcase() {
+      const container = document.getElementById("best-showcase");
+      const order = ["BEST 1", "BEST 2", "BEST 3", "BEST 4", "BEST 5"];
+      const bests = gelatos.filter(g => g.cats.includes("best")).sort((a, b) => order.indexOf(a.badge) - order.indexOf(b.badge));
+      container.innerHTML = bests.map(g => `
+        <button onclick="openGelatoModal(${g.id})" class="group snap-start shrink-0 w-44 sm:w-52 text-left rounded-[1.5rem] bg-white border border-blushDeep/70 p-3.5 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="rounded-full bg-butter px-2.5 py-0.5 text-[10px] font-bold text-cocoa">${g.badge}</span>
+            <span class="text-[11px] font-semibold text-cocoaSoft">${formatPrice(g.price)}</span>
+          </div>
+          <div class="relative h-36 rounded-2xl bg-cream overflow-hidden mb-3 border border-blushDeep/40">
+            <img src="${g.img}" alt="${g.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="this.src='https://placehold.co/400x400/FBE7E8/E25B7A?text=${encodeURIComponent(g.name)}'" />
+            ${renderCupOverlay("sm", g.showCupOverlay !== false)}
+          </div>
+          <div class="font-bold text-sm text-cocoa">${g.name}</div>
+          <div class="text-[11px] text-cocoaSoft line-clamp-1 mt-0.5">${g.desc}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const empty = document.getElementById("menu-empty");
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = gelatos.filter(g => {
+        const matchCat = activeFilter === "all" || g.cats.includes(activeFilter);
+        const matchSearch = !q || g.name.toLowerCase().includes(q) || g.en.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+      if (filtered.length === 0) {
+        grid.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      grid.classList.remove("hidden");
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(g => {
+        const badgeHtml = g.badge
+          ? `<span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold shadow-sm ${g.badgeType === 'best' ? 'bg-butter text-cocoa' : 'bg-rose text-white'}">${g.badge}</span>`
+          : `<span></span>`;
+        return `
+          <button onclick="openGelatoModal(${g.id})" class="group text-left rounded-[1.5rem] bg-white border border-blushDeep/70 p-3 sm:p-3.5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col">
+            <div class="h-40 sm:h-48 rounded-2xl bg-cream/90 relative mb-3 overflow-hidden border border-blushDeep/40">
+              <div class="absolute top-2.5 left-2.5 z-20">${badgeHtml}</div>
+              <img src="${g.img}" alt="${g.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="this.src='https://placehold.co/400x400/FBE7E8/E25B7A?text=${encodeURIComponent(g.name)}'" />
+              ${renderCupOverlay("md", g.showCupOverlay !== false)}
+            </div>
+            <div class="font-bold text-sm sm:text-[15px] text-cocoa">${g.name}</div>
+            <div class="text-[10px] font-medium tracking-wider text-rose uppercase mt-0.5">${g.en}</div>
+            <p class="text-[11px] sm:text-xs text-cocoaSoft mt-1.5 line-clamp-2 flex-1">${g.desc}</p>
+            <div class="mt-3 pt-2.5 border-t border-blush flex items-center justify-between w-full">
+              <span class="font-bold text-sm text-cocoa">${formatPrice(g.price)}</span>
+              <span class="text-[10px] font-semibold text-cocoaSoft group-hover:text-rose transition">상세보기 →</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderSns() {
+      const preview = document.getElementById("sns-preview-grid");
+      preview.innerHTML = instaPosts.slice(0, 6).map((p, idx) => `
+        <button onclick="openInstaModal(); openPost(${idx});" class="aspect-square rounded-2xl overflow-hidden hover:scale-105 transition shadow-sm border border-blushDeep/40 bg-blush/40">
+          <img src="${p.img}" alt="인스타그램 게시물" loading="lazy" class="w-full h-full object-cover" />
+        </button>
+      `).join("");
+
+      document.getElementById("insta-post-count").textContent = instaPosts.length;
+      document.getElementById("insta-story-highlights").innerHTML = stories.map((s, idx) => `
+        <button onclick="openStory(${idx})" class="flex flex-col items-center gap-1.5 shrink-0 group">
+          <div class="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-rose to-butter group-hover:scale-105 transition overflow-hidden">
+            <img src="${s.img}" alt="${s.title}" class="w-full h-full rounded-full object-cover border-2 border-cream" />
+          </div>
+          <span class="text-[10px] font-medium text-cocoa whitespace-nowrap">${s.title}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("insta-post-grid").innerHTML = instaPosts.map((p, idx) => `
+        <button onclick="openPost(${idx})" class="aspect-square rounded-xl overflow-hidden hover:opacity-90 transition relative group bg-blush/40">
+          <img src="${p.img}" alt="인스타그램 게시물" loading="lazy" class="w-full h-full object-cover" />
+          <span class="absolute inset-0 bg-cocoa/30 opacity-0 group-hover:opacity-100 rounded-xl transition flex items-center justify-center text-white text-xs font-bold">♥ ${p.likes}</span>
+        </button>
+      `).join("");
+    }
+
+    // Filter Pills
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-pill").forEach(b => {
+          b.className = "filter-pill rounded-full px-5 py-2 text-xs font-semibold transition bg-white text-cocoa hover:bg-blush border border-blushDeep";
+        });
+        btn.className = "filter-pill rounded-full px-5 py-2 text-xs font-semibold transition bg-rose text-white shadow-sm";
+        renderMenu();
+      });
+    });
+
+    const searchInput = document.getElementById("menu-search");
+    const clearBtn = document.getElementById("clear-search");
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearBtn.classList.toggle("hidden", !searchQuery);
+      renderMenu();
+    });
+    function clearSearch() { searchQuery = ""; searchInput.value = ""; clearBtn.classList.add("hidden"); renderMenu(); }
+    function resetFilters() { clearSearch(); document.querySelector('.filter-pill[data-filter="all"]').click(); }
+    function toggleMobileMenu() { document.getElementById("mobile-drawer").classList.toggle("hidden"); }
+
+    function copyVirtualUrl() {
+      const temp = document.createElement("textarea");
+      temp.value = "https://coneandcup.shop";
+      temp.style.position = "fixed"; temp.style.opacity = "0";
+      document.body.appendChild(temp); temp.select();
+      try { document.execCommand("copy"); showToast("가상 주소(coneandcup.shop)가 복사되었어요!"); }
+      catch { showToast("복사에 실패했습니다."); }
+      document.body.removeChild(temp);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden"); toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 2500);
+    }
+
+    function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); document.body.style.overflow = "hidden"; }
+    function closeModal(id) { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); document.body.style.overflow = ""; }
+    function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function openGelatoModal(id) {
+      const g = gelatos.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById("gelato-modal-art").innerHTML = `
+        <img src="${g.img}" alt="${g.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/FBE7E8/E25B7A?text=${encodeURIComponent(g.name)}'" />
+        ${renderCupOverlay("lg", g.showCupOverlay !== false)}
+        <button onclick="closeModal('gelato-modal')" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-cocoa flex items-center justify-center shadow-sm">✕</button>
+      `;
+      document.getElementById("gelato-modal-en").textContent = g.en;
+      document.getElementById("gelato-modal-name").textContent = g.name;
+      document.getElementById("gelato-modal-price").textContent = formatPrice(g.price);
+      document.getElementById("gelato-modal-desc").textContent = g.desc;
+      document.getElementById("add-to-cart-btn").onclick = () => { addToCart(g.id); closeModal('gelato-modal'); };
+      openModal("gelato-modal");
+    }
+
+    // Cart Functions
+    function addToCart(id) {
+      const g = gelatos.find(x => x.id === id);
+      if (!g) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: g.id, name: g.name, price: g.price, img: g.img, qty: 1 });
+      updateCartUI();
+      showToast(`${g.name}이(가) 장바구니에 담겼어요!`);
+    }
+    function updateCartQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      updateCartUI();
+    }
+    function removeCartItem(id) { cart = cart.filter(x => x.id !== id); updateCartUI(); }
+    function updateCartUI() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const badge = document.getElementById("cart-badge");
+      badge.textContent = totalQty;
+      badge.classList.toggle("hidden", totalQty === 0);
+      document.getElementById("cart-drawer-count").textContent = totalQty;
+      document.getElementById("cart-total-price").textContent = formatPrice(totalPrice);
+      const list = document.getElementById("cart-items-list");
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="text-center py-16 text-cocoaSoft text-sm">장바구니가 비어 있어요.<br/>달콤한 젤라또를 담아보세요!</div>`;
+        return;
+      }
+      list.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3 bg-white rounded-2xl p-3 border border-blushDeep/60">
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm text-cocoa truncate">${item.name}</div>
+            <div class="text-xs text-cocoaSoft">${formatPrice(item.price)}</div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <button onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-blush text-cocoa font-bold text-xs">−</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-blush text-cocoa font-bold text-xs">+</button>
+            </div>
+          </div>
+          <button onclick="removeCartItem(${item.id})" class="text-xs text-cocoaSoft hover:text-rose px-1">✕</button>
+        </div>
+      `).join("");
+    }
+    function openCartDrawer() { updateCartUI(); const d = document.getElementById("cart-drawer"); d.classList.remove("hidden"); d.classList.add("flex"); document.body.style.overflow = "hidden"; }
+    function closeCartDrawer() { const d = document.getElementById("cart-drawer"); d.classList.add("hidden"); d.classList.remove("flex"); document.body.style.overflow = ""; }
+    function closeCartOnBackdrop(e) { if (e.target.id === "cart-drawer") closeCartDrawer(); }
+    function placeVirtualOrder() {
+      if (cart.length === 0) { showToast("장바구니에 메뉴를 먼저 담아주세요!"); return; }
+      cart = []; updateCartUI(); closeCartDrawer();
+      showToast("가상 주문이 완료되었습니다. 실제 결제는 이루어지지 않습니다.");
+    }
+
+    // About / Insta / Story / Post Modals
+    function openAboutModal() { openModal("about-modal"); }
+    function openInstaModal() { renderSns(); openModal("insta-modal"); }
+    function openStory(idx) { currentStoryIdx = idx; renderStory(); openModal("story-modal"); }
+    function renderStory() {
+      const s = stories[currentStoryIdx];
+      document.getElementById("story-bg-img").src = s.img;
+      document.getElementById("story-title").textContent = s.title;
+      document.getElementById("story-caption").textContent = s.caption;
+    }
+    function prevStory() { currentStoryIdx = (currentStoryIdx - 1 + stories.length) % stories.length; renderStory(); }
+    function nextStory() { currentStoryIdx = (currentStoryIdx + 1) % stories.length; renderStory(); }
+    function openPost(idx) { currentPostIdx = idx; renderPostModal(); openModal("post-modal"); }
+    function renderPostModal() {
+      const p = instaPosts[currentPostIdx];
+      document.getElementById("post-modal-img").src = p.img;
+      document.getElementById("post-like-btn").textContent = p.liked ? "❤️" : "🤍";
+      document.getElementById("post-like-count").textContent = `좋아요 ${p.likes.toLocaleString()}개`;
+      document.getElementById("post-modal-caption").innerHTML = `<span class="font-bold mr-1">coneandcup</span>${p.caption}`;
+      document.getElementById("post-modal-comments").innerHTML = (p.comments || []).map(c => `<p><span class="font-semibold text-cocoa mr-1">${c.user}</span>${c.text}</p>`).join("");
+    }
+    function togglePostLike() {
+      const p = instaPosts[currentPostIdx];
+      p.liked = !p.liked; p.likes += p.liked ? 1 : -1;
+      localStorage.setItem(STORAGE_KEY_POSTS, JSON.stringify(instaPosts));
+      renderPostModal(); renderSns();
+    }
+
+    // ============ PRIVATE ADMIN LOGIC ============
+    function getAdminPw() { return localStorage.getItem(STORAGE_KEY_PW) || "cone0401"; }
+    function handleAdminButtonClick() {
+      if (isAdminLoggedIn) { openAdminPanel(); }
+      else {
+        document.getElementById("admin-pw-input").value = "";
+        document.getElementById("admin-login-error").classList.add("hidden");
+        openModal("admin-login-modal");
+      }
+    }
+    function submitAdminLogin() {
+      const input = document.getElementById("admin-pw-input").value;
+      if (input === getAdminPw()) {
+        isAdminLoggedIn = true;
+        closeModal("admin-login-modal");
+        document.getElementById("admin-active-bar").classList.remove("hidden");
+        document.getElementById("admin-active-bar").classList.add("flex");
+        openAdminPanel();
+        showToast("관리자 모드로 로그인되었습니다.");
+      } else {
+        document.getElementById("admin-login-error").classList.remove("hidden");
+      }
+    }
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      closeModal("admin-panel-modal");
+      document.getElementById("admin-active-bar").classList.add("hidden");
+      document.getElementById("admin-active-bar").classList.remove("flex");
+      showToast("관리자 모드에서 로그아웃되었습니다.");
+    }
+    function openAdminPanel() {
+      const sel = document.getElementById("admin-menu-select");
+      sel.innerHTML = gelatos.map(g => `<option value="${g.id}">${String(g.id).padStart(2,'0')}. ${g.name}</option>`).join("");
+      loadAdminMenuItem();
+      renderAdminInstaLists();
+      openModal("admin-panel-modal");
+    }
+    function switchAdminTab(tab) {
+      ["menu", "insta", "settings"].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.className = t === tab
+          ? "admin-tab px-4 py-2.5 text-xs font-bold border-b-2 border-rose text-rose whitespace-nowrap"
+          : "admin-tab px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-cocoaSoft whitespace-nowrap";
+      });
+    }
+    function loadAdminMenuItem() {
+      const id = Number(document.getElementById("admin-menu-select").value);
+      const g = gelatos.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById("edit-img-preview").src = g.img;
+      document.getElementById("edit-img-url").value = g.img;
+      document.getElementById("edit-name").value = g.name;
+      document.getElementById("edit-en").value = g.en;
+      document.getElementById("edit-desc").value = g.desc;
+      document.getElementById("edit-price").value = g.price;
+      document.getElementById("edit-show-overlay").checked = g.showCupOverlay !== false;
+    }
+    function handleAdminImageUpload(event, targetUrlId, previewId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById(targetUrlId).value = e.target.result;
+        if (previewId) document.getElementById(previewId).src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function saveAdminMenuItem() {
+      const id = Number(document.getElementById("admin-menu-select").value);
+      const g = gelatos.find(x => x.id === id);
+      if (!g) return;
+      g.img = document.getElementById("edit-img-url").value.trim() || g.img;
+      g.name = document.getElementById("edit-name").value.trim() || g.name;
+      g.en = document.getElementById("edit-en").value.trim() || g.en;
+      g.desc = document.getElementById("edit-desc").value.trim() || g.desc;
+      g.price = Number(document.getElementById("edit-price").value) || g.price;
+      g.showCupOverlay = document.getElementById("edit-show-overlay").checked;
+      localStorage.setItem(STORAGE_KEY_MENUS, JSON.stringify(gelatos));
+      renderBestShowcase(); renderMenu();
+      showToast(`${g.name} 메뉴가 저장되었습니다!`);
+    }
+    function restoreDefaultMenus() {
+      gelatos = JSON.parse(JSON.stringify(DEFAULT_GELATOS));
+      localStorage.removeItem(STORAGE_KEY_MENUS);
+      renderBestShowcase(); renderMenu();
+      openAdminPanel();
+      showToast("20종 메뉴가 기본값으로 복원되었습니다.");
+    }
+    function renderAdminInstaLists() {
+      document.getElementById("admin-posts-list").innerHTML = instaPosts.map((p, idx) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-blushDeep">
+          <img src="${p.img}" class="w-full h-full object-cover" />
+          <button onclick="deleteAdminPost(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-cocoa/80 text-white text-[10px]">✕</button>
+        </div>
+      `).join("");
+      document.getElementById("admin-stories-list").innerHTML = stories.map((s, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-blushDeep bg-cream p-1.5 text-center">
+          <img src="${s.img}" class="w-full h-16 rounded-lg object-cover mb-1" />
+          <span class="text-[10px] font-bold block truncate">${s.title}</span>
+          <button onclick="deleteAdminStory(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-cocoa/80 text-white text-[9px]">✕</button>
+        </div>
+      `).join("");
+    }
+    function addAdminPost() {
+      const img = document.getElementById("new-post-url").value.trim();
+      const caption = document.getElementById("new-post-caption").value.trim() || "콘앤컵의 새로운 달콤한 순간!";
+      if (!img) { showToast("이미지를 업로드하거나 URL을 입력해주세요."); return; }
+      instaPosts.unshift({ id: Date.now(), img, likes: 0, liked: false, caption, comments: [] });
+      localStorage.setItem(STORAGE_KEY_POSTS, JSON.stringify(instaPosts));
+      document.getElementById("new-post-url").value = ""; document.getElementById("new-post-caption").value = "";
+      renderSns(); renderAdminInstaLists();
+      showToast("새 인스타그램 게시물이 등록되었습니다!");
+    }
+    function deleteAdminPost(idx) {
+      instaPosts.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY_POSTS, JSON.stringify(instaPosts));
+      renderSns(); renderAdminInstaLists();
+    }
+    function addAdminStory() {
+      const img = document.getElementById("new-story-url").value.trim();
+      const title = document.getElementById("new-story-title").value.trim() || "새 스토리";
+      const caption = document.getElementById("new-story-caption").value.trim() || "달콤한 하루 보내세요!";
+      if (!img) { showToast("스토리 이미지를 업로드하거나 URL을 입력해주세요."); return; }
+      stories.unshift({ title, img, caption });
+      localStorage.setItem(STORAGE_KEY_STORIES, JSON.stringify(stories));
+      document.getElementById("new-story-url").value = ""; document.getElementById("new-story-title").value = ""; document.getElementById("new-story-caption").value = "";
+      renderSns(); renderAdminInstaLists();
+      showToast("새 스토리가 추가되었습니다!");
+    }
+    function deleteAdminStory(idx) {
+      stories.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY_STORIES, JSON.stringify(stories));
+      renderSns(); renderAdminInstaLists();
+    }
+    function changeAdminPassword() {
+      const pw = document.getElementById("new-admin-pw").value.trim();
+      if (pw.length < 4) { showToast("비밀번호는 4자 이상으로 입력해주세요."); return; }
+      localStorage.setItem(STORAGE_KEY_PW, pw);
+      document.getElementById("new-admin-pw").value = "";
+      showToast("관리자 비밀번호가 변경되었습니다.");
+    }
+    function clearAllCustomData() {
+      localStorage.removeItem(STORAGE_KEY_MENUS);
+      localStorage.removeItem(STORAGE_KEY_POSTS);
+      localStorage.removeItem(STORAGE_KEY_STORIES);
+      gelatos = JSON.parse(JSON.stringify(DEFAULT_GELATOS));
+      instaPosts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+      stories = JSON.parse(JSON.stringify(DEFAULT_STORIES));
+      renderBestShowcase(); renderMenu(); renderSns(); renderAdminInstaLists();
+      showToast("모든 데이터가 기본값으로 초기화되었습니다.");
+    }
+
+    // Initialize
+    renderBestShowcase();
+    renderMenu();
+    renderSns();
+    updateCartUI();
+  </script>
+</body>
+</html>
+```
