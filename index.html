@@ -498,9 +498,9 @@
 
   <script>
     var STORAGE_KEYS = {
-      menus: 'cone_cup_menus_v6',
-      insta: 'cone_cup_insta_v6',
-      cart: 'cone_cup_cart_v6',
+      menus: 'cone_cup_menus_v7',
+      insta: 'cone_cup_insta_v7',
+      cart: 'cone_cup_cart_v7',
       adminAuth: 'cone_cup_admin_auth_v1',
       adminPw: 'cone_cup_admin_pw_v1'
     };
@@ -510,32 +510,32 @@
       { id: 2, name: '다크 초콜릿', en: 'Dark Chocolate', price: 5200, desc: '쌉쌀한 카카오 풍미가 진하게 남고 끝맛이 무겁지 않은 다크 초코.', img: './image_20261227_230243.png', best: false, isNew: false, trend: false, classic: true },
       { id: 3, name: '피스타치오 클래식', en: 'Pistachio Classic', price: 6200, desc: '볶은 견과의 고소함이 살아 있는 담백·진득한 시그니처 피스타치오.', img: './image_20261227_230357.png', best: true, isNew: false, trend: false, classic: true },
       { id: 4, name: '헤이즐넛 크림', en: 'Hazelnut Cream', price: 5500, desc: '로스팅 헤이즐넛의 너티한 향과 부드러운 크림 질감이 어우러진 맛.', img: './image_20261227_230506.png', best: false, isNew: false, trend: false, classic: true },
-      { id: 5, name: '스트라차텔라', en: 'Stracciatella', price: 5200, desc: '우유 베이스 속에 얇게 부서지는 다크 초콜릿 조각이 콕콕 씹히는 맛.', img: './image_20261227_230808.png', best: false, isNew: false, trend: false, classic: true },
-      { id: 6, name: '스트로베리 필드', en: 'Strawberry Field', price: 5500, desc: '과육감 있는 딸기의 새콤달콤함이 살아 있어 첫 입부터 가볍게 즐기기 좋은 맛.', img: './image_20261227_230926.png', best: true, isNew: false, trend: false, classic: false },
-      { id: 7, name: '망고 선셋', en: 'Mango Sunset', price: 5500, desc: '열대 망고의 화사한 단맛과 깔끔한 과일 잔향이 남는 젤라또.', img: './image_20261227_231011.png', best: true, isNew: false, trend: false, classic: false },
-      { id: 8, name: '레몬 소르베', en: 'Lemon Sorbet', price: 5000, desc: '셔벗처럼 샤베트 결이 살아 있어 입안을 싹 정리해 주는 상큼한 레몬.', img: './image_20261227_231332.png', best: true, isNew: false, trend: false, classic: false },
-      { id: 9, name: '솔티드 카라멜', en: 'Salted Caramel', price: 5500, desc: '태운 설탕의 깊은 단맛 끝에 소금 결이 살짝 스쳐 물리지 않는 맛.', img: './image_20261227_231446.png', best: true, isNew: false, trend: false, classic: false },
-      { id: 10, name: '카페 에스프레소', en: 'Caffè Espresso', price: 5300, desc: '원두의 로스팅 향과 은은한 쓴맛이 살아 있어 디저트 대신 먹기 좋은 커피 젤라또.', img: './image_20261227_231829.png', best: true, isNew: false, trend: false, classic: false },
-      { id: 11, name: '그릭 요거트', en: 'Greek Yogurt', price: 5500, desc: '꾸덕한 요거트 특유의 산미와 베리류의 상큼함이 더해진 깔끔한 맛.', img: './image_20261227_231926.png', best: true, isNew: false, trend: false, classic: false },
-      { id: 12, name: '제주 말차', en: 'Jeju Matcha', price: 5600, desc: '텁텁함보다 찻잎의 선명한 감칠맛과 고소함이 돋보이는 말차.', img: './image_20261227_232028.png', best: true, isNew: false, trend: false, classic: false },
-      { id: 13, name: '밀크 라이스', en: 'Milk Rice', price: 5300, desc: '쌀알의 포슬포슬한 식감과 고소한 우유 단맛이 편안하게 이어지는 맛.', img: './1798424893974.png', best: true, isNew: false, trend: false, classic: false },
-      { id: 14, name: '두바이 피스타 크런치', en: 'Dubai Pistachio Crunch', price: 6800, desc: '고소한 피스타치오 크림에 바삭하게 부서지는 카다이프 식감을 더한 조합.', img: './Screenshot_20261227_234516_Gallery.jpg', best: false, isNew: false, trend: true, classic: false },
-      { id: 15, name: '흑임자 세서미', en: 'Black Sesame', price: 5600, desc: '깨를 듬뿍 갈아 넣은 듯 진하고 묵직한 고소함이 오래 남는 맛.', img: './Screenshot_20261227_234529_Gallery.jpg', best: false, isNew: false, trend: true, classic: false },
-      { id: 16, name: '쑥떡 인절미', en: 'Mugwort Injeolmi', price: 5800, desc: '향긋한 쑥 베이스에 쫄깃한 떡과 콩가루 고소함이 겹겹이 쌓인 맛.', img: './Screenshot_20261227_234720_Gallery.jpg', best: false, isNew: false, trend: true, classic: false },
-      { id: 17, name: '호지차 브라운', en: 'Hojicha Brown', price: 5500, desc: '찻잎을 덖어낸 구수한 불향과 부드러운 단맛이 조화로운 호지차.', img: './Screenshot_20261228_114110_Gallery.jpg', best: false, isNew: false, trend: true, classic: false },
-      { id: 18, name: '유자 허니', en: 'Yuzu Honey', price: 5300, desc: '향긋한 유자 껍질의 산뜻함에 꿀의 포근한 단맛을 더한 시트러스 맛.', img: './Screenshot_20261228_114128_Gallery.jpg', best: false, isNew: false, trend: true, classic: false },
-      { id: 19, name: '우베 코코넛 드림', en: 'Ube Coconut Dream', price: 5800, desc: '고구마 계열의 부드러운 단맛과 코코넛의 은은한 이국적 향이 어우러진 시즌 메뉴.', img: './Screenshot_20261228_114144_Gallery.jpg', best: false, isNew: true, trend: false, classic: false },
-      { id: 20, name: '로즈 피스타치오', en: 'Rose Pistachio', price: 6200, desc: '화사한 장미 향이 스치듯 지나간 뒤 피스타치오의 고소함으로 마무리되는 한정 맛.', img: './image_20261227_230723.png', best: false, isNew: true, trend: false, classic: false }
+      { id: 5, name: '스트라차텔라', en: 'Stracciatella', price: 5200, desc: '우유 베이스 속에 얇게 부서지는 다크 초콜릿 조각이 콕콕 씹히는 맛.', img: './Screenshot_20261227_234516_Gallery.jpg', best: false, isNew: false, trend: false, classic: true },
+      { id: 6, name: '스트로베리 필드', en: 'Strawberry Field', price: 5500, desc: '과육감 있는 딸기의 새콤달콤함이 살아 있어 첫 입부터 가볍게 즐기기 좋은 맛.', img: './Screenshot_20261227_234529_Gallery.jpg', best: true, isNew: false, trend: false, classic: false },
+      { id: 7, name: '망고 선셋', en: 'Mango Sunset', price: 5500, desc: '열대 망고의 화사한 단맛과 깔끔한 과일 잔향이 남는 젤라또.', img: './image_20261227_230723.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 8, name: '레몬 소르베', en: 'Lemon Sorbet', price: 5000, desc: '셔벗처럼 샤베트 결이 살아 있어 입안을 싹 정리해 주는 상큼한 레몬.', img: './image_20261227_230808.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 9, name: '솔티드 카라멜', en: 'Salted Caramel', price: 5500, desc: '태운 설탕의 깊은 단맛 끝에 소금 결이 살짝 스쳐 물리지 않는 맛.', img: './image_20261227_230926.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 10, name: '카페 에스프레소', en: 'Caffè Espresso', price: 5300, desc: '원두의 로스팅 향과 은은한 쓴맛이 살아 있어 디저트 대신 먹기 좋은 커피 젤라또.', img: './image_20261227_231011.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 11, name: '그릭 요거트', en: 'Greek Yogurt', price: 5500, desc: '꾸덕한 요거트 특유의 산미와 베리류의 상큼함이 더해진 깔끔한 맛.', img: './1798424893974.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 12, name: '제주 말차', en: 'Jeju Matcha', price: 5600, desc: '텁텁함보다 찻잎의 선명한 감칠맛과 고소함이 돋보이는 말차.', img: './Screenshot_20261228_114110_Gallery.jpg', best: true, isNew: false, trend: false, classic: false },
+      { id: 13, name: '밀크 라이스', en: 'Milk Rice', price: 5300, desc: '쌀알의 포슬포슬한 식감과 고소한 우유 단맛이 편안하게 이어지는 맛.', img: './image_20261227_231332.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 14, name: '두바이 피스타 크런치', en: 'Dubai Pistachio Crunch', price: 6800, desc: '고소한 피스타치오 크림에 바삭하게 부서지는 카다이프 식감을 더한 조합.', img: './image_20261227_231446.png', best: false, isNew: false, trend: true, classic: false },
+      { id: 15, name: '흑임자 세서미', en: 'Black Sesame', price: 5600, desc: '깨를 듬뿍 갈아 넣은 듯 진하고 묵직한 고소함이 오래 남는 맛.', img: './Screenshot_20261227_234720_Gallery.jpg', best: false, isNew: false, trend: true, classic: false },
+      { id: 16, name: '쑥떡 인절미', en: 'Mugwort Injeolmi', price: 5800, desc: '향긋한 쑥 베이스에 쫄깃한 떡과 콩가루 고소함이 겹겹이 쌓인 맛.', img: './Screenshot_20261228_114128_Gallery.jpg', best: false, isNew: false, trend: true, classic: false },
+      { id: 17, name: '호지차 브라운', en: 'Hojicha Brown', price: 5500, desc: '찻잎을 덖어낸 구수한 불향과 부드러운 단맛이 조화로운 호지차.', img: './Screenshot_20261228_114144_Gallery.jpg', best: false, isNew: false, trend: true, classic: false },
+      { id: 18, name: '유자 허니', en: 'Yuzu Honey', price: 5300, desc: '향긋한 유자 껍질의 산뜻함에 꿀의 포근한 단맛을 더한 시트러스 맛.', img: './image_20261227_231829.png', best: false, isNew: false, trend: true, classic: false },
+      { id: 19, name: '우베 코코넛 드림', en: 'Ube Coconut Dream', price: 5800, desc: '고구마 계열의 부드러운 단맛과 코코넛의 은은한 이국적 향이 어우러진 시즌 메뉴.', img: './image_20261227_231926.png', best: false, isNew: true, trend: false, classic: false },
+      { id: 20, name: '로즈 피스타치오', en: 'Rose Pistachio', price: 6200, desc: '화사한 장미 향이 스치듯 지나간 뒤 피스타치오의 고소함으로 마무리되는 한정 맛.', img: './image_20261227_232028.png', best: false, isNew: true, trend: false, classic: false }
     ];
 
     var DEFAULT_INSTA = {
       posts: [
         { id: 1, img: './image_20261227_230357.png', caption: '햇살 떨어지는 오후, 가장 먼저 손이 가는 피스타치오 클래식. 볶은 견과의 고소함이 길게 남아요. #coneandcup #콘앤컵 #피스타치오젤라또', likes: 312, liked: false },
-        { id: 2, img: './image_20261227_230808.png', caption: '첫 입부터 기분 환기되는 스트로베리 필드. 과육감 살린 새콤달콤함이라 산책길에 딱이에요 🍓 #젤라또맛집 #딸기젤라또 #디저트그램', likes: 248, liked: false },
-        { id: 3, img: './image_20261227_231829.png', caption: '꾸덕한 그릭 요거트 위에 상큼한 베리와 바삭한 그래놀라 한 스푼. 가볍고 산뜻하게 즐기기 딱 좋은 오늘의 한 컵이에요 🫐🍓 #그릭요거트젤라또 #베리요거트 #coneandcup', likes: 209, liked: false },
-        { id: 4, img: './Screenshot_20261228_114128_Gallery.jpg', caption: '부드러운 우베의 달콤함에 코코넛의 이국적인 향이 스며든 시즌 메뉴. 보랏빛 결이 예뻐서 사진부터 찍게 돼요 💜🥥 #우베코코넛 #시즌젤라또 #coneandcup', likes: 234, liked: false },
-        { id: 5, img: './image_20261227_231332.png', caption: '진한 카라멜 끝에 소금 결이 살짝 스치는 순간. 끝까지 물리지 않는 단짠 젤라또 찾으신다면 이거예요. #솔티드카라멜 #단짠디저트 #젤라또카페', likes: 276, liked: false },
-        { id: 6, img: './image_20261227_231926.png', caption: '텁텁함 대신 선명한 찻잎 향만 남긴 제주 말차. 오후의 작은 휴식이 필요할 때 한 컵 건네드릴게요. #제주말차 #말차젤라또 #티타임', likes: 185, liked: false }
+        { id: 2, img: './Screenshot_20261227_234529_Gallery.jpg', caption: '첫 입부터 기분 환기되는 스트로베리 필드. 과육감 살린 새콤달콤함이라 산책길에 딱이에요 🍓 #젤라또맛집 #딸기젤라또 #디저트그램', likes: 248, liked: false },
+        { id: 3, img: './1798424893974.png', caption: '꾸덕한 그릭 요거트 위에 상큼한 베리와 바삭한 그래놀라 한 스푼. 가볍고 산뜻하게 즐기기 딱 좋은 오늘의 한 컵이에요 🫐🍓 #그릭요거트젤라또 #베리요거트 #coneandcup', likes: 209, liked: false },
+        { id: 4, img: './image_20261227_231926.png', caption: '부드러운 우베의 달콤함에 코코넛의 이국적인 향이 스며든 시즌 메뉴. 보랏빛 결이 예뻐서 사진부터 찍게 돼요 💜🥥 #우베코코넛 #시즌젤라또 #coneandcup', likes: 234, liked: false },
+        { id: 5, img: './image_20261227_230926.png', caption: '진한 카라멜 끝에 소금 결이 살짝 스치는 순간. 끝까지 물리지 않는 단짠 젤라또 찾으신다면 이거예요. #솔티드카라멜 #단짠디저트 #젤라또카페', likes: 276, liked: false },
+        { id: 6, img: './Screenshot_20261228_114110_Gallery.jpg', caption: '텁텁함 대신 선명한 찻잎 향만 남긴 제주 말차. 오후의 작은 휴식이 필요할 때 한 컵 건네드릴게요. #제주말차 #말차젤라또 #티타임', likes: 185, liked: false }
       ]
     };
 
