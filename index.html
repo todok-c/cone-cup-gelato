@@ -159,7 +159,7 @@
         <div class="relative flex justify-center">
           <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-[2.5rem] bg-gradient-to-b from-blush to-blushDeep/70 border-4 border-white shadow-xl overflow-hidden">
             <img
-              src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85"
+              src="./30605_2.png"
               alt="CONE & CUP 수제 젤라또"
               class="w-full h-full object-cover"
               onerror="this.src='https://placehold.co/800x800/FBE7E8/E25B7A?text=CONE+%26+CUP'"
@@ -207,7 +207,9 @@
           <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2">
             <button type="button" data-filter="all" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold bg-rose text-white shadow-sm">전체 20</button>
             <button type="button" data-filter="best" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold bg-white text-cocoa border border-blushDeep">BEST</button>
-            <button type="button" data-filter="special" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold bg-white text-cocoa border border-blushDeep">SPECIAL</button>
+            <button type="button" data-filter="new" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold bg-white text-cocoa border border-blushDeep">NEW</button>
+            <button type="button" data-filter="trend" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold bg-white text-cocoa border border-blushDeep">TREND</button>
+            <button type="button" data-filter="classic" class="filter-pill rounded-full px-5 py-2 text-xs font-semibold bg-white text-cocoa border border-blushDeep">CLASSIC</button>
           </div>
         </div>
 
@@ -224,7 +226,7 @@
       <div class="rounded-[2rem] bg-white border border-blushDeep/70 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center">
         <div class="h-64 md:h-full bg-blush/40 overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=85"
+            src="./30603_2.png"
             alt="CONE & CUP 브랜드 스토리"
             class="w-full h-full object-cover"
             onerror="this.src='https://placehold.co/800x600/FBE7E8/E25B7A?text=Our+Little+Story'"
@@ -399,7 +401,6 @@
       </div>
 
       <div class="flex-1 overflow-y-auto p-5">
-        <!-- Tab 1: Menu Editor -->
         <div id="admin-tab-menu" class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <select id="admin-menu-select" onchange="loadAdminMenuItem()" class="flex-1 min-w-[180px] rounded-xl bg-white border border-blushDeep px-3.5 py-2.5 text-sm font-semibold text-cocoa"></select>
@@ -446,8 +447,16 @@
                 BEST 뱃지
               </label>
               <label class="inline-flex items-center gap-2 text-xs font-semibold text-cocoa cursor-pointer">
-                <input id="edit-special" type="checkbox" class="rounded accent-rose w-4 h-4" />
-                SPECIAL 뱃지
+                <input id="edit-new" type="checkbox" class="rounded accent-rose w-4 h-4" />
+                NEW 뱃지
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-cocoa cursor-pointer">
+                <input id="edit-trend" type="checkbox" class="rounded accent-rose w-4 h-4" />
+                TREND 뱃지
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-cocoa cursor-pointer">
+                <input id="edit-classic" type="checkbox" class="rounded accent-rose w-4 h-4" />
+                CLASSIC 뱃지
               </label>
             </div>
 
@@ -457,17 +466,16 @@
           </div>
         </div>
 
-        <!-- Tab 2: Instagram Editor -->
         <div id="admin-tab-insta" class="hidden space-y-5">
           <div class="rounded-2xl bg-white p-4 sm:p-5 border border-blushDeep/70 space-y-3">
             <h4 class="text-sm font-bold text-cocoa">새 게시물 추가</h4>
             <div class="flex flex-col sm:flex-row gap-3 items-start">
               <div class="w-20 h-20 rounded-xl overflow-hidden bg-blush/40 shrink-0 border border-blushDeep">
-                <img id="new-post-preview" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full object-cover" />
+                <img id="new-post-preview" src="./30605_2.png" alt="" class="w-full h-full object-cover" />
               </div>
               <div class="flex-1 w-full space-y-2">
                 <input id="new-post-img-file" type="file" accept="image/*" onchange="handleAdminImageUpload(event, 'new-post-img-url', 'new-post-preview')" class="block w-full text-xs text-cocoaSoft file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blush file:text-rose" />
-                <input id="new-post-img-url" type="text" placeholder="이미지 URL (또는 위 파일 선택)" oninput="document.getElementById('new-post-preview').src=this.value || 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'" class="w-full rounded-xl bg-cream border border-blushDeep px-3 py-2 text-xs" />
+                <input id="new-post-img-url" type="text" placeholder="이미지 URL (또는 위 파일 선택)" oninput="document.getElementById('new-post-preview').src=this.value || './30605_2.png'" class="w-full rounded-xl bg-cream border border-blushDeep px-3 py-2 text-xs" />
               </div>
             </div>
             <input id="new-post-caption" type="text" placeholder="게시물 설명 / 해시태그" class="w-full rounded-xl bg-cream border border-blushDeep px-3.5 py-2.5 text-sm" />
@@ -477,7 +485,6 @@
           <div id="admin-insta-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- Tab 3: Password Settings -->
         <div id="admin-tab-settings" class="hidden space-y-4">
           <div class="rounded-2xl bg-white p-5 border border-blushDeep/70 space-y-3 max-w-md">
             <h4 class="text-sm font-bold text-cocoa">관리자 비밀번호 변경</h4>
@@ -491,50 +498,50 @@
 
   <script>
     var STORAGE_KEYS = {
-      menus: 'cone_cup_menus_v1',
-      insta: 'cone_cup_insta_v1',
-      cart: 'cone_cup_cart_v1',
+      menus: 'cone_cup_menus_v3',
+      insta: 'cone_cup_insta_v3',
+      cart: 'cone_cup_cart_v3',
       adminAuth: 'cone_cup_admin_auth_v1',
       adminPw: 'cone_cup_admin_pw_v1'
     };
 
     var DEFAULT_MENUS = [
-      { id: 1, name: '우유 젤라또', en: 'Latte Fior di Latte', price: 4500, desc: '고소한 국내산 우유 본연의 맛을 살린 깔끔한 젤라또.', img: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=700&q=80', best: true, special: false },
-      { id: 2, name: '딸기 요거트', en: 'Strawberry Yogurt', price: 5000, desc: '상큼한 딸기와 부드러운 요거트가 어우러진 한 스쿱.', img: 'https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=700&q=80', best: true, special: false },
-      { id: 3, name: '피스타치오', en: 'Sicilian Pistachio', price: 5800, desc: '로스팅한 피스타치오의 진하고 고소한 풍미.', img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80', best: true, special: true },
-      { id: 4, name: '다크 초콜릿', en: 'Dark Cacao', price: 5000, desc: '쌉쌀하면서도 묵직한 카카오 풍미.', img: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=700&q=80', best: true, special: false },
-      { id: 5, name: '솔티드 카라멜', en: 'Salted Caramel', price: 5200, desc: '달콤한 카라멜에 은은한 소금 결.', img: 'https://images.unsplash.com/photo-1501443762994-82bd47bb89a7?auto=format&fit=crop&w=700&q=80', best: true, special: false },
-      { id: 6, name: '말차 크림', en: 'Matcha Cream', price: 5200, desc: '향긋한 말차와 부드러운 크림.', img: 'https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 7, name: '바닐라 빈', en: 'Madagascar Vanilla', price: 4800, desc: '바닐라 빈이 콕콕 박힌 클래식 맛.', img: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 8, name: '레몬 소르베', en: 'Lemon Sorbet', price: 4800, desc: '상큼한 시트러스 소르베.', img: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 9, name: '복숭아 얼그레이', en: 'Peach Earl Grey', price: 5400, desc: '홍차 향과 달콤한 복숭아.', img: 'https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=700&q=80', best: false, special: true },
-      { id: 10, name: '흑임자 떡', en: 'Black Sesame Rice', price: 5400, desc: '고소한 흑임자 젤라또.', img: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80', best: false, special: true },
-      { id: 11, name: '티라미수', en: 'Tiramisu', price: 5500, desc: '마스카포네와 에스프레소 향.', img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 12, name: '망고 패션', en: 'Mango Passion', price: 5000, desc: '열대 과일 소르베.', img: 'https://images.unsplash.com/photo-1536594013650-7434859b20b0?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 13, name: '쿠키 앤 크림', en: 'Cookies & Cream', price: 5200, desc: '바삭한 카카오 쿠키 조각.', img: 'https://images.unsplash.com/photo-1580915411954-282cb1b0d780?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 14, name: '라즈베리 로즈', en: 'Raspberry Rose', price: 5500, desc: '장미 향과 라즈베리.', img: 'https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&fit=crop&w=700&q=80', best: false, special: true },
-      { id: 15, name: '헤이즐넛 프랄린', en: 'Hazelnut Praline', price: 5600, desc: '진한 너티 풍미.', img: 'https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 16, name: '코코넛 밀크', en: 'Coconut Milk', price: 5000, desc: '부드러운 코코넛 크림.', img: 'https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 17, name: '민트 초코칩', en: 'Mint Choco Chip', price: 5000, desc: '시원한 민트와 초코칩.', img: 'https://images.unsplash.com/photo-1534706936160-d5ee67737249?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 18, name: '밤 바닐라', en: 'Chestnut Vanilla', price: 5400, desc: '달큰한 밤과 바닐라.', img: 'https://images.unsplash.com/photo-1546554137-f86b9593a222?auto=format&fit=crop&w=700&q=80', best: false, special: true },
-      { id: 19, name: '유자 청귤', en: 'Yuzu Citrus', price: 4900, desc: '향긋한 유자와 청귤.', img: 'https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=700&q=80', best: false, special: false },
-      { id: 20, name: '브라운 버터 피칸', en: 'Brown Butter Pecan', price: 5700, desc: '노릇한 버터와 피칸.', img: 'https://images.unsplash.com/photo-1559703248-dcaaec9fab78?auto=format&fit=crop&w=700&q=80', best: false, special: true }
+      { id: 1, name: '바닐라 블랑', en: 'Vanilla Blanc', price: 4800, desc: '바닐라 빈 향이 은은하게 감도는 깔끔하고 쫀득한 기본 젤라또.', img: './30603_2.png', best: false, isNew: false, trend: false, classic: true },
+      { id: 2, name: '다크 초콜릿', en: 'Dark Chocolate', price: 5200, desc: '쌉쌀한 카카오 풍미가 진하게 남고 끝맛이 무겁지 않은 다크 초코.', img: './30604_2.png', best: false, isNew: false, trend: false, classic: true },
+      { id: 3, name: '피스타치오 클래식', en: 'Pistachio Classic', price: 6200, desc: '볶은 견과의 고소함이 살아 있는 담백·진득한 시그니처 피스타치오.', img: './30605_2.png', best: true, isNew: false, trend: false, classic: true },
+      { id: 4, name: '헤이즐넛 크림', en: 'Hazelnut Cream', price: 5500, desc: '로스팅 헤이즐넛의 너티한 향과 부드러운 크림 질감이 어우러진 맛.', img: './30606_2.png', best: false, isNew: false, trend: false, classic: true },
+      { id: 5, name: '스트라차텔라', en: 'Stracciatella', price: 5200, desc: '우유 베이스 속에 얇게 부서지는 다크 초콜릿 조각이 콕콕 씹히는 맛.', img: './30625.jpg', best: false, isNew: false, trend: false, classic: true },
+      { id: 6, name: '스트로베리 필드', en: 'Strawberry Field', price: 5500, desc: '과육감 있는 딸기의 새콤달콤함이 살아 있어 첫 입부터 가볍게 즐기기 좋은 맛.', img: './30628.jpg', best: true, isNew: false, trend: false, classic: false },
+      { id: 7, name: '망고 선셋', en: 'Mango Sunset', price: 5500, desc: '열대 망고의 화사한 단맛과 깔끔한 과일 잔향이 남는 젤라또.', img: './30609_2.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 8, name: '레몬 소르베', en: 'Lemon Sorbet', price: 5000, desc: '셔벗처럼 샤베트 결이 살아 있어 입안을 싹 정리해 주는 상큼한 레몬.', img: './30610_2.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 9, name: '솔티드 카라멜', en: 'Salted Caramel', price: 5500, desc: '태운 설탕의 깊은 단맛 끝에 소금 결이 살짝 스쳐 물리지 않는 맛.', img: './30611_2.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 10, name: '카페 에스프레소', en: 'Caffè Espresso', price: 5300, desc: '원두의 로스팅 향과 은은한 쓴맛이 살아 있어 디저트 대신 먹기 좋은 커피 젤라또.', img: './30612_2.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 11, name: '그릭 요거트', en: 'Greek Yogurt', price: 5500, desc: '꾸덕한 요거트 특유의 산미와 베리류의 상큼함이 더해진 깔끔한 맛.', img: './30643.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 12, name: '제주 말차', en: 'Jeju Matcha', price: 5600, desc: '텁텁함보다 찻잎의 선명한 감칠맛과 고소함이 돋보이는 말차.', img: './30650.jpg', best: true, isNew: false, trend: false, classic: false },
+      { id: 13, name: '밀크 라이스', en: 'Milk Rice', price: 5300, desc: '쌀알의 포슬포슬한 식감과 고소한 우유 단맛이 편안하게 이어지는 맛.', img: './30614_2.png', best: true, isNew: false, trend: false, classic: false },
+      { id: 14, name: '두바이 피스타 크런치', en: 'Dubai Pistachio Crunch', price: 6800, desc: '고소한 피스타치오 크림에 바삭하게 부서지는 카다이프 식감을 더한 조합.', img: './30615_2.png', best: false, isNew: false, trend: true, classic: false },
+      { id: 15, name: '흑임자 세서미', en: 'Black Sesame', price: 5600, desc: '깨를 듬뿍 갈아 넣은 듯 진하고 묵직한 고소함이 오래 남는 맛.', img: './30634.jpg', best: false, isNew: false, trend: true, classic: false },
+      { id: 16, name: '쑥떡 인절미', en: 'Mugwort Injeolmi', price: 5800, desc: '향긋한 쑥 베이스에 쫄깃한 떡과 콩가루 고소함이 겹겹이 쌓인 맛.', img: './30653.jpg', best: false, isNew: false, trend: true, classic: false },
+      { id: 17, name: '호지차 브라운', en: 'Hojicha Brown', price: 5500, desc: '찻잎을 덖어낸 구수한 불향과 부드러운 단맛이 조화로운 호지차.', img: './30656.jpg', best: false, isNew: false, trend: true, classic: false },
+      { id: 18, name: '유자 허니', en: 'Yuzu Honey', price: 5300, desc: '향긋한 유자 껍질의 산뜻함에 꿀의 포근한 단맛을 더한 시트러스 맛.', img: './30619_2.png', best: false, isNew: false, trend: true, classic: false },
+      { id: 19, name: '우베 코코넛 드림', en: 'Ube Coconut Dream', price: 5800, desc: '고구마 계열의 부드러운 단맛과 코코넛의 은은한 이국적 향이 어우러진 시즌 메뉴.', img: './30620_2.png', best: false, isNew: true, trend: false, classic: false },
+      { id: 20, name: '로즈 피스타치오', en: 'Rose Pistachio', price: 6200, desc: '화사한 장미 향이 스치듯 지나간 뒤 피스타치오의 고소함으로 마무리되는 한정 맛.', img: './30621_2.png', best: false, isNew: true, trend: false, classic: false }
     ];
 
     var DEFAULT_INSTA = {
       posts: [
-        { id: 1, img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80', caption: '햇살 좋은 오후, 콘앤컵 한 스쿱. #coneandcup #젤라또', likes: 312, liked: false },
-        { id: 2, img: 'https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=600&q=80', caption: '상큼한 딸기 요거트 젤라또 준비 완료 🍓', likes: 248, liked: false },
-        { id: 3, img: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80', caption: '매일 아침 갓 만든 우유 젤라또의 쫀득함.', likes: 194, liked: false },
-        { id: 4, img: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80', caption: '진한 다크 카카오로 마무리하는 하루.', likes: 221, liked: false },
-        { id: 5, img: 'https://images.unsplash.com/photo-1501443762994-82bd47bb89a7?auto=format&fit=crop&w=600&q=80', caption: '단짠의 정석 솔티드 카라멜 젤라또.', likes: 276, liked: false },
-        { id: 6, img: 'https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=600&q=80', caption: '여유로운 산책길엔 말차 크림 한 컵.', likes: 185, liked: false }
+        { id: 1, img: './30605_2.png', caption: '햇살 좋은 오후, 피스타치오 클래식 한 스쿱. #coneandcup #젤라또', likes: 312, liked: false },
+        { id: 2, img: './30628.jpg', caption: '상큼한 스트로베리 필드 준비 완료 🍓', likes: 248, liked: false },
+        { id: 3, img: './30603_2.png', caption: '매일 아침 갓 만든 바닐라 블랑의 쫀득함.', likes: 194, liked: false },
+        { id: 4, img: './30615_2.png', caption: '두바이 피스타 크런치 한정 수량 입고.', likes: 221, liked: false },
+        { id: 5, img: './30611_2.png', caption: '단짠의 정석 솔티드 카라멜 젤라또.', likes: 276, liked: false },
+        { id: 6, img: './30650.jpg', caption: '여유로운 산책길엔 제주 말차 한 컵.', likes: 185, liked: false }
       ]
     };
 
     function cloneDefaultMenus() {
       return DEFAULT_MENUS.map(function (m) {
-        return { id: m.id, name: m.name, en: m.en, price: m.price, desc: m.desc, img: m.img, best: m.best, special: m.special };
+        return { id: m.id, name: m.name, en: m.en, price: m.price, desc: m.desc, img: m.img, best: m.best, isNew: m.isNew, trend: m.trend, classic: m.classic };
       });
     }
     function cloneDefaultInsta() {
@@ -648,11 +655,13 @@
 
     function renderBestShowcase() {
       var container = document.getElementById('best-showcase');
-      container.innerHTML = menus.slice(0, 5).map(function (item, idx) {
+      var bestList = menus.filter(function (m) { return m.best; }).slice(0, 5);
+      if (!bestList.length) bestList = menus.slice(0, 5);
+      container.innerHTML = bestList.map(function (item, idx) {
         return (
           '<button type="button" onclick="openGelatoModal(' + item.id + ')" class="snap-start shrink-0 w-52 text-left rounded-3xl bg-white border border-blushDeep/70 overflow-hidden shadow-sm">' +
             '<div class="relative h-44 bg-blush/40 overflow-hidden">' +
-              '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-cover" />' +
+              '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-cover" onerror="this.src=\'https://placehold.co/600x600/FBE7E8/E25B7A?text=Gelato\'" />' +
               '<span class="absolute top-3 left-3 rounded-full bg-cocoa/85 text-butter text-[10px] font-bold px-2.5 py-0.5">BEST 0' + (idx + 1) + '</span>' +
             '</div>' +
             '<div class="p-4">' +
@@ -671,7 +680,9 @@
         var matchFilter =
           currentFilter === 'all' ||
           (currentFilter === 'best' && m.best) ||
-          (currentFilter === 'special' && m.special);
+          (currentFilter === 'new' && m.isNew) ||
+          (currentFilter === 'trend' && m.trend) ||
+          (currentFilter === 'classic' && m.classic);
         var matchSearch =
           !q ||
           m.name.toLowerCase().indexOf(q) !== -1 ||
@@ -694,10 +705,12 @@
         return (
           '<article onclick="openGelatoModal(' + item.id + ')" class="cursor-pointer rounded-3xl bg-white border border-blushDeep/70 overflow-hidden shadow-sm flex flex-col">' +
             '<div class="relative aspect-square bg-blush/40 overflow-hidden">' +
-              '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-cover" />' +
-              '<div class="absolute top-2.5 left-2.5 flex gap-1">' +
+              '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-cover" onerror="this.src=\'https://placehold.co/600x600/FBE7E8/E25B7A?text=Gelato\'" />' +
+              '<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">' +
                 (item.best ? '<span class="rounded-full bg-rose text-white text-[10px] font-bold px-2 py-0.5">BEST</span>' : '') +
-                (item.special ? '<span class="rounded-full bg-butter text-cocoa text-[10px] font-bold px-2 py-0.5">SPECIAL</span>' : '') +
+                (item.isNew ? '<span class="rounded-full bg-butter text-cocoa text-[10px] font-bold px-2 py-0.5">NEW</span>' : '') +
+                (item.trend ? '<span class="rounded-full bg-cocoa text-cream text-[10px] font-bold px-2 py-0.5">TREND</span>' : '') +
+                (item.classic ? '<span class="rounded-full bg-white/95 text-cocoa text-[10px] font-bold px-2 py-0.5 border border-blushDeep">CLASSIC</span>' : '') +
               '</div>' +
             '</div>' +
             '<div class="p-3.5 flex-1 flex flex-col justify-between gap-2">' +
@@ -719,7 +732,7 @@
     function openGelatoModal(id) {
       var item = menus.find(function (m) { return m.id === id; });
       if (!item) return;
-      document.getElementById('gelato-modal-art').innerHTML = '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-cover" />';
+      document.getElementById('gelato-modal-art').innerHTML = '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-cover" onerror="this.src=\'https://placehold.co/800x600/FBE7E8/E25B7A?text=Gelato\'" />';
       document.getElementById('gelato-modal-en').textContent = item.en;
       document.getElementById('gelato-modal-name').textContent = item.name;
       document.getElementById('gelato-modal-price').textContent = formatPrice(item.price);
@@ -902,7 +915,9 @@
       document.getElementById('edit-desc').value = item.desc;
       document.getElementById('edit-price').value = item.price;
       document.getElementById('edit-best').checked = Boolean(item.best);
-      document.getElementById('edit-special').checked = Boolean(item.special);
+      document.getElementById('edit-new').checked = Boolean(item.isNew);
+      document.getElementById('edit-trend').checked = Boolean(item.trend);
+      document.getElementById('edit-classic').checked = Boolean(item.classic);
     }
 
     function saveAdminMenuItem() {
@@ -917,7 +932,9 @@
         price: Number(document.getElementById('edit-price').value) || menus[idx].price,
         img: document.getElementById('edit-img-url').value.trim() || menus[idx].img,
         best: document.getElementById('edit-best').checked,
-        special: document.getElementById('edit-special').checked
+        isNew: document.getElementById('edit-new').checked,
+        trend: document.getElementById('edit-trend').checked,
+        classic: document.getElementById('edit-classic').checked
       };
       saveMenus();
       renderBestShowcase();
@@ -947,7 +964,7 @@
     }
 
     function addAdminInstaPost() {
-      var img = document.getElementById('new-post-img-url').value.trim() || 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80';
+      var img = document.getElementById('new-post-img-url').value.trim() || './30605_2.png';
       var caption = document.getElementById('new-post-caption').value.trim() || '오늘도 달콤한 콘앤컵 🍦';
       instaData.posts.unshift({
         id: Date.now(),
@@ -961,7 +978,7 @@
       renderAdminInstaList();
       document.getElementById('new-post-img-url').value = '';
       document.getElementById('new-post-img-file').value = '';
-      document.getElementById('new-post-preview').src = 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80';
+      document.getElementById('new-post-preview').src = './30605_2.png';
       document.getElementById('new-post-caption').value = '';
       showToast('새 게시물이 추가되었습니다.');
     }
